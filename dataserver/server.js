@@ -1,10 +1,12 @@
 import express from "express";
 import cors from "cors";
+import {fileURLToPath} from "url";
 /* js imports */
-import connectioninfo from "./connectioninfo.json" with { type: "json" };
 import Database from "./database.js";
 import formsql from "./formsql.js";
+import createUploadRoutes from "./uploadRoutes.js";
 /* sql import */
+import connectioninfo from "./connectioninfo.json" with { type: "json" };
 import config from "./config.json" with { type: "json" };
 import sql from "./sql.json" with { type: "json" };
 
@@ -18,7 +20,11 @@ const RESOURCE = "BAWAdb";
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static("./public"));
+const publicDirectory = fileURLToPath(
+    new URL("./public/", import.meta.url)
+);
+app.use(express.static(publicDirectory));
+app.use("/BAWAdb/listings", createUploadRoutes(storage));
 
 //get all users
 app.get(`/${RESOURCE}/users`, async (req, res) => {
