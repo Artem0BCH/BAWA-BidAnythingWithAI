@@ -1,209 +1,102 @@
 USE BAWAdb;
 
 -- users
-INSERT INTO users (
-    user_id,
-    username,
-    email,
-    password,
-    created_at,
-    account_status
-)
-VALUES (
-    1,
-    'test dummy',
-    'testdummy@gmail.com',
-    '1234@1234',
-    '2026-11-09 10:00:00',
-    'Active'
-);
-
+INSERT INTO users (user_id, username, email, password_hash, created_at, account_status)
+VALUES
+(1, 'test dummy', 'testdummy@gmail.com', 'dummy_hash_1', '2026-11-09 10:00:00', 'Active'),
+(2, 'test buyer', 'testbuyer@gmail.com', 'dummy_hash_2', '2026-11-09 10:30:00', 'Active');
 
 -- profiles
 INSERT INTO user_profiles (
-    profile_id,
-    user_id,
-    first_name,
-    last_name,
-    phone_number,
-    profile_picture,
-    address,
-    city,
-    postal_code,
-    country
+    profile_id, user_id, first_name, last_name, phone_number,
+    profile_picture, address, city, postal_code, country
 )
 VALUES (
-    1,
-    1,
-    'dummy',
-    'test',
-    '+358 44 2223456',
-    'cutiepie.png',
-    'twinstreet',
-    'TwinCity',
-    '01666',
-    'Finland'
+    1, 1, 'dummy', 'test', '+358 44 2223456',
+    'cutiepie.png', 'twinstreet', 'TwinCity', '01666', 'Finland'
 );
 
-
--- categorys
-INSERT INTO categories (category_id, category_name)
-VALUES(1, 'medieval');
-
+-- categories
+INSERT INTO categories (category_name)
+VALUES
+('Electronics'),
+('Clothing'),
+('Furniture'),
+('Vehicles'),
+('Collectibles'),
+('Sports'),
+('HomeAndGarden'),
+('Books'),
+('ToysAndGames'),
+('Other'),
+('Medieval');
 
 -- items
 INSERT INTO items (
-    item_id,
-    seller_id,
-    category_id,
-    title,
-    description,
-    `condition`,
-    brand,
-    model,
-    created_at,
-    updated_at,
-    deletet_at
+    item_id, seller_id, category_id, title, description,
+    item_condition, brand, model, created_at, updated_at, deleted_at
 )
 VALUES (
-    1,
-    1,
-    1,
-    'Catapult',
-    'This catapult shoots dummies',
-    'Very good',
-    'LockheadMartin',
-    'Dummyblaster 01',
-    '2026-11-09 10:00:00',
-    '2026-11-10 10:00:00',
-    NULL
+    1, 1,
+    (SELECT category_id FROM categories WHERE category_name = 'Medieval'),
+    'Catapult', 'This catapult shoots dummies',
+    'Very good', 'LockheadMartin', 'Dummyblaster 01',
+    '2026-11-09 10:00:00', '2026-11-10 10:00:00', NULL
 );
-
 
 -- item images
 INSERT INTO item_images (image_id, item_id, image_url, is_primary, uploaded_at)
-VALUES (1, 1, 'https://jambo.png', TRUE, '2026-11-11 10:00:00');
-
+VALUES (1, 1, 'https://jambo.png', TRUE, '2026-11-09 10:05:00');
 
 -- auctions
 INSERT INTO auctions (
-    auction_id,
-    product_id,
-    winner_id,
-    starting_price,
-    current_price,
-    minimum_increment,
-    reserve_price,
-    start_time,
-    end_time,
-    status
+    auction_id, item_id, winner_id, starting_price, current_price,
+    minimum_increment, reserve_price, start_time, end_time, status
 )
 VALUES (
-    1,
-    1,
-    NULL,
-    50.00,
-    67.00,
-    1.00,
-    100.00,
-    NOW(),
-    DATE_ADD(NOW(), INTERVAL 1 DAY),
-    'active'
+    1, 1, 2, 50.00, 110.00, 1.00, 100.00,
+    '2026-11-09 11:00:00', '2026-11-11 10:00:00', 'ended'
 );
-
 
 -- bids
-INSERT INTO bids (
-    bid_id,
-    auction_id,
-    bidder_id,
-    bid_amount,
-    amount_of_bids,
-    status
-)
-VALUES (
-    1,
-    1,
-    1,
-    67.00,
-    1,
-    'active'
-);
+INSERT INTO bids (bid_id, auction_id, bidder_id, bid_amount, amount_of_bids, bid_time, status)
+VALUES (1, 1, 2, 110.00, 1, '2026-11-10 15:00:00', 'won');
 
-
--- wathclist
+-- watchlist
 INSERT INTO watchlist (watchlist_id, user_id, auction_id)
-VALUES (1, 1, 1 );
-
+VALUES (1, 2, 1);
 
 -- AI config
 INSERT INTO ai_configuration (
-    config_id,
-    user_id,
-    provider,
-    model,
-    encrypted_api_key,
-    created_at,
-    deletet_at
+    config_id, user_id, provider, model, encrypted_api_key, created_at, deleted_at
 )
 VALUES (
-    1,
-    1,
-    'Claude',
-    '',
-    '',
-    '2026-11-11 10:00:00',
-    NULL
+    1, 1, 'Claude', 'claude-sonnet-4-5', 'placeholder-encrypted-key',
+    '2026-11-09 10:10:00', NULL
 );
 
-
--- AI conv
+-- AI conversation
 INSERT INTO ai_conversations (conversation_id, user_id, title)
 VALUES (1, 1, 'Help me navigate this website');
 
-
 -- AI messages
-INSERT INTO ai_messages ( message_id, conversation_id)
-VALUES (1, 1 );
+INSERT INTO ai_messages (message_id, conversation_id, role, content, created_at)
+VALUES
+(1, 1, 'user', 'How do I place a bid?', '2026-11-11 10:00:00'),
+(2, 1, 'assistant', 'Open an active auction and enter an amount higher than the current price.', '2026-11-11 10:00:05');
 
+-- notifications
+INSERT INTO notifications (notification_id, user_id, title, message, type, is_read)
+VALUES
+(1, 1, 'Email address confirmation', 'Confirm your email address!', 'warning', 0),
+(2, 2, 'Auction won', 'You won the auction for Catapult!', 'info', 0);
 
--- Notifications
-INSERT INTO notifications (
-    notification_id,
-    user_id,
-    title,
-    message,
-    type,
-    is_read
-)
-VALUES (
-    1,
-    1,
-    'Email address confirmation',
-    'Confirm your email address!',
-    'warning',
-    TRUE
-);
-
-
--- Transactions
+-- transactions
 INSERT INTO transactions (
-    transaction_id,
-    auction_id,
-    buyer_id,
-    seller_id,
-    amount,
-    payment_status,
-    created_at,
-    paid_at
+    transaction_id, auction_id, buyer_id, seller_id,
+    amount, payment_status, created_at, paid_at
 )
 VALUES (
-    1,
-    1,
-    1,
-    1,
-    77.00,
-    'Successful',
-    '2026-11-11 10:27:00',
-    '2026-11-11 10:30:00'
-); 
+    1, 1, 2, 1, 110.00, 'Successful',
+    '2026-11-11 10:27:00', '2026-11-11 10:30:00'
+);
