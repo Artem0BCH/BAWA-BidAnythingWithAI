@@ -1,0 +1,78 @@
+.wallet-container {
+    width: min(100% - 32px, 1100px);
+    margin: 0 auto;
+    padding: 35px 0 55px;
+}
+
+.wallet-description {
+    color: #68788d;
+    margin-bottom: 24px;
+}
+
+.wallet-demo-notice {
+    border-left: 4px solid #2785ff;
+}
+
+.wallet-balance-card {
+    border: 1px solid #dce4ef;
+    border-radius: 12px;
+}
+
+.wallet-available-card {
+    background: #2785ff;
+    color: white;
+    border-color: #2785ff;
+}
+
+.wallet-balance-label {
+    color: #68788d;
+    margin-bottom: 8px;
+}
+
+.wallet-available-card .wallet-balance-label {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.wallet-balance-number {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.wallet-available-card .wallet-balance-number {
+    color: white;
+}
+
+.wallet-section-card {
+    border: 1px solid #dce4ef;
+    border-radius: 12px;
+}
+
+.wallet-section-card h2 {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+}
+
+.wallet-credit-button {
+    background: #2785ff;
+    border-color: #2785ff;
+    color: white;
+}
+
+.wallet-credit-button:hover {
+    background: #126be0;
+    border-color: #126be0;
+    color: white;
+}
+
+.wallet-information {
+    padding: 16px;
+    background: #f5f8fc;
+    border: 1px solid #dce4ef;
+    border-radius: 10px;
+}
+
+.wallet-information p {
+    margin-top: 8px;
+    color: #68788d;
+}
