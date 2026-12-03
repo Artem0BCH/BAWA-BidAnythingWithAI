@@ -43,6 +43,7 @@ function detectProvider(apiKey) {
 }
 
 function AiChatGate(props) {
+    const [neverShowAgain, setNeverShowAgain] = useState(false);
     const [apiKey, setApiKey] = useState("");
     const [showKey, setShowKey] = useState(false);
 
@@ -53,6 +54,10 @@ function AiChatGate(props) {
     useEffect(() => {
         keyInput.current?.focus();
     }, []);
+
+    function handleDismiss() {
+        props.onSkip(neverShowAgain);
+    }
 
     function handleKeyChange(event) {
         setApiKey(event.target.value);
@@ -101,7 +106,19 @@ function AiChatGate(props) {
             aria-labelledby="aichatGateTitle"
         >
             <div className="bawa-aichat-gate-card">
-                <h2 id="aichatGateTitle">Connect your AI</h2>
+                <div className="bawa-aichat-gate-heading">
+                    <h2 id="aichatGateTitle">Connect your AI</h2>
+
+                    <button
+                        type="button"
+                        className="bawa-aichat-gate-close"
+                        onClick={handleDismiss}
+                        aria-label="Close popup"
+                        title="Close"
+                    >
+                        &times;
+                    </button>
+                </div>
 
                 <p>
                     Paste an API key. Our system will automatically select the
@@ -161,11 +178,29 @@ function AiChatGate(props) {
                     </div>
                 )}
 
+                <div className="bawa-aichat-never-show">
+                    <label>
+                        <input
+                            type="checkbox"
+                            checked={neverShowAgain}
+                            onChange={(event) =>
+                                setNeverShowAgain(event.target.checked)
+                            }
+                        />
+                        Don't show this again on this browser
+                    </label>
+                </div>
+
+                <p className="bawa-aichat-gate-notice">
+                    You can connect later by clicking the chatbot button in the
+                    bottom-right corner.
+                </p>
+
                 <div className="d-flex justify-content-between gap-2 mt-4">
                     <button
                         type="button"
                         className="btn btn-outline-light"
-                        onClick={props.onSkip}
+                        onClick={handleDismiss}
                     >
                         Browse without AI
                     </button>
