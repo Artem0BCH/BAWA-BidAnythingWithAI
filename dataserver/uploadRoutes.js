@@ -4,6 +4,7 @@ import path from "path";
 import fs from "fs";
 import { randomUUID } from "crypto";
 import { fileURLToPath } from "url";
+import { requireAuth } from "./authRoutes.js";
 
 const router = express.Router();
 let storage;
@@ -45,12 +46,10 @@ const upload = multer({
 });
 
 // new listings
-router.post("/", (req, res, next) => {
+router.post("/", requireAuth, (req, res, next) => {
     upload.array("images", 10)(req, res, (error) => {
         if (error) {
-            return res.status(400).json({
-                error: error.message
-            });
+            return res.status(400).json({error: error.message});
         }
         next();
     });
@@ -113,7 +112,7 @@ router.post("/", (req, res, next) => {
         }
 
         // Temporary seller id (user 1 exists in the test data)
-        const sellerId = 1;
+        const sellerId = req.user.userId;
         connection = await storage.connection;
         await connection.beginTransaction();
         transactionStarted = true;
