@@ -2,6 +2,7 @@ import Index from "../pages/index.jsx";
 import Home from "../pages/home.jsx";
 import UploadingPage from "../pages/uploading.jsx";
 import AdminPage from "../pages/admin.jsx";
+import WalletPage from "../pages/wallet.jsx";
 
 import AiChat from "../components/aichat.jsx";
 
@@ -18,6 +19,7 @@ function App() {
                 <Route path="/home" element={<Home />} />
                 <Route path="/uploading" element={<UploadingPage />} />
                 <Route path="/admin" element={<AdminPage />} />
+                <Route path="/wallet" element={<WalletPage />} />
             </Routes>
 
             <AiChat />

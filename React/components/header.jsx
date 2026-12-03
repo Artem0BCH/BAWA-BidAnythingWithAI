@@ -1,6 +1,8 @@
 // React Imports (Stuff we didn't make)
 import { useState } from "react";
 
+import { Link } from "react-router-dom";
+
 export default function Header({ query, onQueryChange }) {
     const [open, setOpen] = useState(false);
     return (
@@ -29,18 +31,21 @@ export default function Header({ query, onQueryChange }) {
                 <button className="close-btn" onClick={() => setOpen(false)}>
                     x
                 </button>
-                <a href="/" onClick={() => setOpen(false)}>
-                    Home
-                </a>
-                <a href="/frontpage" onClick={() => setOpen(false)}>
+                <Link to="/" onClick={() => setOpen(false)}>
                     Frontpage
-                </a>
-                <a href="/about" onClick={() => setOpen(false)}>
-                    About
-                </a>
-                <a href="/contact" onClick={() => setOpen(false)}>
+                </Link>
+                <Link to="/home" onClick={() => setOpen(false)}>
+                    Homepage
+                </Link>
+                <Link to="/uploading" onClick={() => setOpen(false)}>
+                    Sell a good
+                </Link>
+                <Link to="/contact" onClick={() => setOpen(false)}>
                     Contact
-                </a>
+                </Link>
+                <Link to="/wallet" onClick={() => setOpen(false)}>
+                    Wallet
+                </Link>
             </nav>
         </>
     );
