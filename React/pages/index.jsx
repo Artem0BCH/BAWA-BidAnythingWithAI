@@ -9,9 +9,10 @@ function Index() {
                 <section id="firstsection">
                     <h1>Welcome to BAWA</h1>
                     <h3>Worlds best AI integrated fullstack system</h3>
-                    <h3>Already Have an Account? If not, why not make one?</h3>
-                    <button id="logInButton">Log in</button>
-                    <button id="accountCreationButton">Make an Account</button>
+                    <h3>
+                        Already have an account? Log in or create one using the
+                        buttons above.
+                    </h3>
 
                     <h2>Explore our innovative systems</h2>
 
