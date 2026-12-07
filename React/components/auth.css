@@ -1,0 +1,262 @@
+.header-account-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.header-login-button,
+.header-create-button,
+.header-logout-button {
+    padding: 8px 15px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.header-login-button {
+    background: white;
+    color: #2785ff;
+    border: 1px solid #2785ff;
+}
+
+.header-login-button:hover {
+    background: #edf5ff;
+}
+
+.header-create-button {
+    background: #2785ff;
+    color: white;
+    border: 1px solid #2785ff;
+}
+
+.header-create-button:hover {
+    background: #126be0;
+}
+
+.header-auth-loading {
+    color: #68788d;
+    font-size: 13px;
+}
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.header-user-picture {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid #dce4ef;
+}
+
+.header-user-name {
+    color: #17212f;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.header-logout-button {
+    background: white;
+    color: #68788d;
+    border: 1px solid #dce4ef;
+}
+
+.header-logout-button:hover {
+    background: #f5f8fc;
+    color: #17212f;
+}
+
+.bawa-auth-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+
+    display: grid;
+    place-items: center;
+
+    padding: 16px;
+
+    background: rgba(15, 30, 50, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+.bawa-auth-modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 430px;
+
+    padding: 30px;
+
+    background: white;
+    color: #17212f;
+
+    border: 1px solid #dce4ef;
+    border-radius: 14px;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.bawa-auth-logo {
+    margin-bottom: 12px;
+
+    color: #2785ff;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.bawa-auth-modal h2 {
+    margin-bottom: 7px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.bawa-auth-description {
+    margin-bottom: 22px;
+    color: #68788d;
+    font-size: 14px;
+}
+
+.bawa-auth-close {
+    position: absolute;
+    top: 13px;
+    right: 15px;
+
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+    color: #68788d;
+
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.bawa-auth-close:hover {
+    background: #edf3fa;
+    color: #17212f;
+}
+
+.bawa-auth-field {
+    margin-bottom: 15px;
+}
+
+.bawa-auth-field label {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #526174;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bawa-auth-field input {
+    width: 100%;
+    min-height: 43px;
+    padding: 9px 11px;
+
+    border: 1px solid #dce4ef;
+    border-radius: 7px;
+}
+
+.bawa-auth-field input:focus {
+    border-color: #2785ff;
+    outline: 2px solid rgba(39, 133, 255, 0.15);
+}
+
+.bawa-auth-submit {
+    width: 100%;
+    padding: 11px;
+
+    margin-top: 5px;
+
+    background: #2785ff;
+    color: white;
+
+    border: 1px solid #2785ff;
+    border-radius: 7px;
+
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bawa-auth-submit:hover {
+    background: #126be0;
+}
+
+.bawa-auth-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.bawa-auth-switch {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    margin-top: 20px;
+
+    color: #68788d;
+    font-size: 13px;
+}
+
+.bawa-auth-switch button {
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: #2785ff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bawa-auth-switch button:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .header-account-actions {
+        gap: 5px;
+    }
+
+    .header-login-button,
+    .header-create-button {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .header-user {
+        gap: 5px;
+    }
+
+    .header-user-picture {
+        width: 32px;
+        height: 32px;
+    }
+
+    .header-user-name {
+        font-size: 12px;
+    }
+
+    .header-logout-button {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .bawa-auth-modal {
+        padding: 23px;
+    }
+}

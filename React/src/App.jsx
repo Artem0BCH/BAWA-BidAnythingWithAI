@@ -8,21 +8,25 @@ import AiChat from "../components/aichat.jsx";
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import { AuthProvider } from "./authcontext.jsx";
+
 function App() {
     // const isLoggedIn = localStorage.getItem("token");
     // USE THIS LATER
 
     return (
         <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/home" element={<Home />} />
-                <Route path="/uploading" element={<UploadingPage />} />
-                <Route path="/admin" element={<AdminPage />} />
-                <Route path="/wallet" element={<WalletPage />} />
-            </Routes>
+            <AuthProvider>
+                <Routes>
+                    <Route path="/" element={<Index />} />
+                    <Route path="/home" element={<Home />} />
+                    <Route path="/uploading" element={<UploadingPage />} />
+                    <Route path="/admin" element={<AdminPage />} />
+                    <Route path="/wallet" element={<WalletPage />} />
+                </Routes>
 
-            <AiChat />
+                <AiChat />
+            </AuthProvider>
         </BrowserRouter>
     );
 }
