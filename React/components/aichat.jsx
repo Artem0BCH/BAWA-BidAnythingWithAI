@@ -9,6 +9,20 @@ import { askOpenRouter } from "./aichatapi.jsx";
 
 import "./aichat.css";
 
+const NEVER_SHOW_GATE_KEY = "bawa_aichat_never_show_gate";
+
+// check if the popup was disabled
+function shouldShowGate() {
+    try {
+        const preference = localStorage.getItem(NEVER_SHOW_GATE_KEY);
+
+        return preference !== "true";
+    } catch (error) {
+        console.error("Could not read popup preference:", error);
+        return true;
+    }
+}
+
 function getPageContext() {
     // grab the content off the page
     const page = document.querySelector("main");
@@ -32,7 +46,7 @@ function AiChat() {
     const [apiKey, setApiKey] = useState("");
     const [provider, setProvider] = useState(null);
 
-    const [gateOpen, setGateOpen] = useState(true);
+    const [gateOpen, setGateOpen] = useState(shouldShowGate);
 
     const [isMinimized, setIsMinimized] = useState(true);
     const [hasUnread, setHasUnread] = useState(false);
@@ -69,10 +83,18 @@ function AiChat() {
         setHasUnread(false);
     }
 
-    function skipAi() {
-        // the user can browse bawa without connecting an ai key
-        setGateOpen(false);
+    function skipAi(neverShowAgain) {
+    // save the preference if the user doesn't want it there
+    if (neverShowAgain) {
+        try {
+            localStorage.setItem(NEVER_SHOW_GATE_KEY, "true");
+        } catch (error) {
+            console.error("Could not save popup preference:", error);
+        }
     }
+
+    setGateOpen(false);
+}
 
     function openWidget() {
         if (!apiKey) {

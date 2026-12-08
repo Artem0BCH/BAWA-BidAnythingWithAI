@@ -6,7 +6,7 @@ import { randomUUID } from "crypto";
 import { fileURLToPath } from "url";
 
 //loads env file
-dotenv.config({ path: fileURLToPath(new URL("./.env", import.meta.url)),});
+dotenv.config({ path: fileURLToPath(new URL("./.env", import.meta.url)) });
 
 const router = express.Router();
 const revokedTokens = new Set();
@@ -36,14 +36,16 @@ function createToken(user) {
         {
             expiresIn: "2h",
             jwtid: randomUUID(),
-        }
+        },
     );
 }
 
 // checks if user is logged or no
 export function requireAuth(req, res, next) {
     const authorization = req.headers.authorization || "";
-    const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : null;
+    const token = authorization.startsWith("Bearer ")
+        ? authorization.slice(7)
+        : null;
     if (!token) {
         return res.status(401).json({
             error: "Please log in!",
@@ -59,7 +61,6 @@ export function requireAuth(req, res, next) {
 
         req.user = user;
         next();
-
     } catch (error) {
         return res.status(401).json({
             error: "Session expired! Please log in",
@@ -70,11 +71,13 @@ export function requireAuth(req, res, next) {
 // account creation
 router.post("/register", async (req, res) => {
     const body = req.body || {};
-    const username = typeof body.username === "string" ? body.username.trim() : "";
-    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    const username =
+        typeof body.username === "string" ? body.username.trim() : "";
+    const email =
+        typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     const password = typeof body.password === "string" ? body.password : "";
 
-// validates registration info
+    // validates registration info
     if (!username || !email || !password) {
         return res.status(400).json({
             error: "Username, email and password required",
@@ -113,23 +116,19 @@ router.post("/register", async (req, res) => {
         await connection.beginTransaction();
         transactionStarted = true;
 
-// user creation
-const userResult = await connection.query(
-    `INSERT INTO users (
-    username,
-    email,
-    password_hash,
-    account_status
-            ) VALUES (?, ?, ?, 'Active')`,
-            [
+        // user creation
+        const userResult = await connection.query(
+            `INSERT INTO users (
                 username,
                 email,
-                passwordHash,
-            ]
+                password_hash,
+                account_status
+            ) VALUES (?, ?, ?, 'Active')`,
+            [username, email, passwordHash],
         );
         const userId = Number(userResult.insertId);
 
-// empty profile for the new user
+        // empty profile for the new user
         await connection.query(
             `INSERT INTO user_profiles (
                 user_id,
@@ -191,7 +190,7 @@ const userResultData = await connection.query(
             LEFT JOIN user_profiles
                 ON users.user_id = user_profiles.user_id
             WHERE users.user_id = ?`,
-            [userId]
+            [userId],
         );
 
         await connection.commit();
@@ -209,9 +208,11 @@ const userResultData = await connection.query(
             await connection.rollback();
         }
 
-// check for duplicates
-        if (error.code === "ER_DUP_ENTRY" || String(error.message).includes("Duplicate entry")) 
-            {
+        // check for duplicates
+        if (
+            error.code === "ER_DUP_ENTRY" ||
+            String(error.message).includes("Duplicate entry")
+        ) {
             return res.status(409).json({
                 error: "Username or email are already used",
             });
@@ -230,7 +231,8 @@ const userResultData = await connection.query(
 // log in
 router.post("/login", async (req, res) => {
     const body = req.body || {};
-    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    const email =
+        typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     const password = typeof body.password === "string" ? body.password : "";
     if (!email || !password) {
         return res.status(400).json({
@@ -251,12 +253,24 @@ router.post("/login", async (req, res) => {
             LEFT JOIN user_profiles
                 ON users.user_id = user_profiles.user_id
             WHERE users.email = ?`,
-            [email]
+            [email],
         );
+
+        // password verif
         const userRecord = result.queryResult[0];
 
-// password verif
-        if (!userRecord || !(await bcrypt.compare(password, userRecord.password_hash))) {
+        if (!userRecord) {
+            return res.status(401).json({
+                error: "Incorrect email or password",
+            });
+        }
+
+        const passwordMatches = await bcrypt.compare(
+            password,
+            userRecord.password_hash,
+        );
+
+        if (!passwordMatches) {
             return res.status(401).json({
                 error: "Incorrect email or password",
             });
@@ -269,7 +283,7 @@ router.post("/login", async (req, res) => {
         const user = createPublicUser(userRecord);
         const token = createToken(user);
 
-// returns token to react
+        // returns token to react
         res.json({
             message: "Login successful",
             token,
@@ -286,7 +300,6 @@ router.post("/login", async (req, res) => {
 // current user check
 router.get("/me", requireAuth, async (req, res) => {
     try {
-
         const result = await storage.runQuery(
             `SELECT
                 users.user_id,
@@ -298,7 +311,7 @@ router.get("/me", requireAuth, async (req, res) => {
             LEFT JOIN user_profiles
                 ON users.user_id = user_profiles.user_id
             WHERE users.user_id = ?`,
-            [req.user.userId]
+            [req.user.userId],
         );
 
         const userRecord = result.queryResult[0];
@@ -307,7 +320,7 @@ router.get("/me", requireAuth, async (req, res) => {
                 error: "Your account is unavailable",
             });
         }
-        res.json({user: createPublicUser(userRecord),});
+        res.json({ user: createPublicUser(userRecord) });
     } catch (error) {
         console.error("Session check error:", error);
         res.status(500).json({
