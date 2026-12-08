@@ -6,6 +6,38 @@ VALUES
 (1, 'test dummy', 'testdummy@gmail.com', 'dummy_hash_1', '2026-11-09 10:00:00', 'Active'),
 (2, 'test buyer', 'testbuyer@gmail.com', 'dummy_hash_2', '2026-11-09 10:30:00', 'Active');
 
+-- Wallets
+INSERT INTO wallets (
+    wallet_id,
+    user_id,
+    available_balance,
+    reserved_balance
+)
+VALUES
+    (1, 1, 1000.00, 0.00),
+    (2, 2, 1000.00, 0.00);
+
+
+-- Wallet transactions
+INSERT INTO wallet_transactions (
+    wallet_transaction_id,
+    wallet_id,
+    transaction_type,
+    amount,
+    available_balance_after,
+    reserved_balance_after,
+    description,
+    status
+)
+VALUES (
+    1, 1, 'initial_credit', 1000.00, 1000.00, 0.00,
+    'Initial BAWA demo credits', 'Completed'
+),
+(
+    2, 2, 'initial_credit', 1000.00, 1000.00, 0.00,
+    'Initial BAWA demo credits', 'Completed'
+);
+
 -- profiles
 INSERT INTO user_profiles (
     profile_id, user_id, first_name, last_name, phone_number,

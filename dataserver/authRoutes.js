@@ -144,7 +144,43 @@ router.post("/register", async (req, res) => {
             [userId, "/default-profile.svg"],
         );
 
-        const userResultData = await connection.query(
+
+// wallet for the new user
+const initialBalance = 1000;
+const walletResult = await connection.query(
+    `INSERT INTO wallets (
+        user_id,
+        available_balance,
+        reserved_balance
+    ) VALUES (?, ?, ?)`,
+    [userId, initialBalance, 0]
+);
+
+const walletId = Number(walletResult.insertId);
+
+// Add wallet transaction
+await connection.query(
+    `INSERT INTO wallet_transactions (
+        wallet_id,
+        transaction_type,
+        amount,
+        available_balance_after,
+        reserved_balance_after,
+        description,
+        status
+    ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [
+        walletId,
+        "initial_credit",
+        initialBalance,
+        initialBalance,
+        0,
+        "Initial BAWA demo credits",
+        "Completed"
+    ]
+);
+
+const userResultData = await connection.query(
             `SELECT
                 users.user_id,
                 users.username,
