@@ -10,6 +10,7 @@ import connectioninfo from "./connectioninfo.json" with { type: "json" };
 import config from "./config.json" with { type: "json" };
 import sql from "./sql.json" with { type: "json" };
 import createAuthRoutes from "./authRoutes.js";
+import createWalletRoutes from "./walletRoutes.js";
 
 const { port, host } = config;
 
@@ -25,6 +26,7 @@ const publicDirectory = fileURLToPath(new URL("./public/", import.meta.url));
 app.use(express.static(publicDirectory));
 app.use("/BAWAdb/listings", createUploadRoutes(storage));
 app.use("/BAWAdb/auth", createAuthRoutes(storage));
+app.use("/BAWAdb/wallet", createWalletRoutes(storage));
 
 //get all users
 app.get(`/${RESOURCE}/users`, async (req, res) => {

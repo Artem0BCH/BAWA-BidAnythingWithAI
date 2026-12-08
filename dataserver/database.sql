@@ -152,6 +152,38 @@ CREATE TABLE transactions (
     CHECK (buyer_id <> seller_id)
 );
 
+CREATE TABLE wallets (
+    wallet_id INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    user_id INTEGER NOT NULL UNIQUE,
+    available_balance DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    reserved_balance DECIMAL (12,2) NOT NULL DEFAULT 0.00,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    CHECK (available_balance >= 0),
+    CHECK (reserved_balance >= 0)
+);
+
+CREATE TABLE wallet_transactions (
+    wallet_transaction_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    wallet_id INTEGER NOT NULL,
+    transaction_type VARCHAR(30) NOT NULL,
+    amount DECIMAL(12,2) NOT NULL,
+    available_balance_after DECIMAL(12,2) NOT NULL,
+    reserved_balance_after DECIMAL(12,2) NOT NULL,
+    description VARCHAR(255) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'Completed',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (wallet_id) REFERENCES wallets(wallet_id) ON DELETE CASCADE,
+
+    INDEX idx_wallet_transactions_created (
+        wallet_id,
+        created_at,
+        wallet_transaction_id
+    )
+);
+
 DROP USER IF EXISTS 'testuser'@'localhost';
 CREATE USER 'testuser'@'localhost' IDENTIFIED BY '1234';
 GRANT ALL PRIVILEGES ON BAWAdb.* TO 'testuser'@'localhost';
