@@ -37,11 +37,18 @@ router.get("/", requireAuth, async (req, res) => {
             [wallet.wallet_id]
         );
 
-        res.json({
-            availableBalance: Number(wallet.available_balance),
-            reservedBalance: Number(wallet.reserved_balance),
-            transactions
-        });
+const safeTransactions = transactions.map((transaction) => ({
+    ...transaction,
+    id: String(transaction.id),
+    amount: Number(transaction.amount)
+}));
+
+res.json({
+    availableBalance: Number(wallet.available_balance),
+    reservedBalance: Number(wallet.reserved_balance),
+    transactions: safeTransactions
+});
+
     } catch(error){
         console.error("Wallet error:", error);
         res.status(500).json({
