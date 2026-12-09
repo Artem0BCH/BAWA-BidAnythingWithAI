@@ -29,18 +29,10 @@
     margin-bottom: 8px;
 }
 
-.wallet-available-card .wallet-balance-label {
-    color: rgba(255, 255, 255, 0.85);
-}
-
 .wallet-balance-number {
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: 4px;
-}
-
-.wallet-available-card .wallet-balance-number {
-    color: white;
 }
 
 .wallet-section-card {
