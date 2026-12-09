@@ -1,32 +1,19 @@
+// React imports (we didn't make this)
 import { useState } from "react";
 
+// React components (Custom stuff we made)
 import AuthModal from "./authmodal.jsx";
 import { useAuth } from "../src/authcontext.jsx";
 
 import "./auth.css";
 
-export default function Header({ query, onQueryChange }) {
+export default function Header() {
     const [open, setOpen] = useState(false);
-
     const [authModalMode, setAuthModalMode] = useState(null);
-
-    const [localQuery, setLocalQuery] = useState("");
 
     const { user, isLoading, logout } = useAuth();
 
-    // Allow the search bar to work with or without search props
-    const searchValue = query ?? localQuery;
-
-    function handleSearchChange(event) {
-        const newValue = event.target.value;
-
-        if (typeof onQueryChange === "function") {
-            onQueryChange(newValue);
-        } else {
-            setLocalQuery(newValue);
-        }
-    }
-
+    // close the authentication popup
     function closeAuthModal() {
         setAuthModalMode(null);
     }
@@ -44,14 +31,6 @@ export default function Header({ query, onQueryChange }) {
                 </button>
 
                 <h1 className="logo">BAWA</h1>
-
-                <input
-                    type="search"
-                    placeholder="Search..."
-                    value={searchValue}
-                    onChange={handleSearchChange}
-                    className="search-bar"
-                />
 
                 <div className="header-account-actions">
                     {!isLoading && !user && (
@@ -110,6 +89,7 @@ export default function Header({ query, onQueryChange }) {
                 </div>
             </header>
 
+            {/* Navigation sidebar */}
             {open && <div className="overlay" onClick={() => setOpen(false)} />}
 
             <nav className={`sidebar ${open ? "open" : ""}`}>
@@ -122,15 +102,19 @@ export default function Header({ query, onQueryChange }) {
                 </button>
 
                 <a href="/" onClick={() => setOpen(false)}>
-                    Frontpage
+                    Home
                 </a>
 
                 <a href="/home" onClick={() => setOpen(false)}>
                     Auctions
                 </a>
 
-                <a href="/help" onClick={() => setOpen(false)}>
-                    Help
+                <a href="/uploading" onClick={() => setOpen(false)}>
+                    Upload a product
+                </a>
+
+                <a href="/wallet" onClick={() => setOpen(false)}>
+                    Wallet
                 </a>
 
                 <a href="/contact" onClick={() => setOpen(false)}>

@@ -6,7 +6,6 @@ import ShowUsers from "../components/showusers.jsx";
 // React Imports (Stuff we didn't make)
 
 function AdminPage() {
-    
     return (
         <>
             <main>
@@ -16,7 +15,7 @@ function AdminPage() {
                         <h1>Admin Panel</h1>
                         <div>
                             <div id="informationRequests">
-                                <h1>Information Requests</h1>
+                                <h2>Information Requests</h2>
                                 <div id="informationRequestsLower">
                                     <ShowUsers />
                                 </div>
