@@ -122,15 +122,15 @@ export default function Header({ query, onQueryChange }) {
                 </button>
 
                 <a href="/" onClick={() => setOpen(false)}>
-                    Home
+                    Frontpage
                 </a>
 
                 <a href="/home" onClick={() => setOpen(false)}>
                     Auctions
                 </a>
 
-                <a href="/about" onClick={() => setOpen(false)}>
-                    About
+                <a href="/help" onClick={() => setOpen(false)}>
+                    Help
                 </a>
 
                 <a href="/contact" onClick={() => setOpen(false)}>

@@ -8,20 +8,23 @@ function Footer() {
 
             <nav>
                 <Link to="/">Frontpage</Link>
-                <Link to="/about">About</Link>
                 <Link to="/contact">Contact</Link>
+                <a href="mailto:BAWABusiness@gmail.com">Email Us</a>
             </nav>
 
             <h3>Terms and Privacy</h3>
 
             <nav>
-                <Link to="/termsofuse">Terms of Use</Link>
-                <Link to="/privacy">Privacy</Link>
-                <Link to="/cookies">Cookies</Link>
+                <Link to="/legal">Terms of Use</Link>
+                <Link to="/legal">Privacy</Link>
+                <Link to="/legal">Cookies</Link>
             </nav>
 
-            <h3>Guide</h3>
-            {/* Coming soon! */}
+            <h3>Guides and Help</h3>
+            <nav>
+                <Link to="/help">Guides</Link>
+                <Link to="/help">Useful resources</Link>
+            </nav>
         </footer>
     );
 }
