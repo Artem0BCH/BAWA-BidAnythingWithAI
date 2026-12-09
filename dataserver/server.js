@@ -4,13 +4,15 @@ import {fileURLToPath} from "url";
 /* js imports */
 import Database from "./database.js";
 import formsql from "./formsql.js";
+import createAuthRoutes from "./authRoutes.js";
+import createWalletRoutes from "./walletRoutes.js";
 import createUploadRoutes from "./uploadRoutes.js";
+import createAuctionRoutes from "./auctionRoutes.js";
 /* sql import */
 import connectioninfo from "./connectioninfo.json" with { type: "json" };
 import config from "./config.json" with { type: "json" };
 import sql from "./sql.json" with { type: "json" };
-import createAuthRoutes from "./authRoutes.js";
-import createWalletRoutes from "./walletRoutes.js";
+
 
 const { port, host } = config;
 
@@ -27,6 +29,7 @@ app.use(express.static(publicDirectory));
 app.use("/BAWAdb/listings", createUploadRoutes(storage));
 app.use("/BAWAdb/auth", createAuthRoutes(storage));
 app.use("/BAWAdb/wallet", createWalletRoutes(storage));
+app.use("/BAWAdb/auctions", createAuctionRoutes(storage));
 
 //get all users
 app.get(`/${RESOURCE}/users`, async (req, res) => {
