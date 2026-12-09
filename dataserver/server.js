@@ -13,19 +13,19 @@ import connectioninfo from "./connectioninfo.json" with { type: "json" };
 import config from "./config.json" with { type: "json" };
 import sql from "./sql.json" with { type: "json" };
 
-
 const { port, host } = config;
 
 // const sentences = formSql(sql);
 
 const storage = new Database(connectioninfo);
 const RESOURCE = "BAWAdb";
-
 const app = express();
 app.use(cors());
 app.use(express.json());
 const publicDirectory = fileURLToPath(new URL("./public/", import.meta.url));
 app.use(express.static(publicDirectory));
+const uploadsDirectory = fileURLToPath(new URL("./public/uploads/", import.meta.url));
+app.use("/BAWAdb/uploads", express.static(uploadsDirectory));
 app.use("/BAWAdb/listings", createUploadRoutes(storage));
 app.use("/BAWAdb/auth", createAuthRoutes(storage));
 app.use("/BAWAdb/wallet", createWalletRoutes(storage));
@@ -112,22 +112,6 @@ app.get(`/${RESOURCE}/item_images`, async(req, res) => {
     }
 });
 
-// Get all auctions
-app.get(`/${RESOURCE}/auctions`, async(req, res) =>{
-    try{
-        const result = await storage.runQuery(
-            "SELECT * FROM auctions",
-            []
-        );
-        res.json(result.queryResult);
-    } catch(error){
-        console.error("Database error", error);
-        res.status(500).json({
-            error: "Failed to retrieve auctions"
-        });
-    }
-});
-
 // Get all bids
 app.get(`/${RESOURCE}/bids`, async(req, res) => {
     try{
@@ -176,7 +160,7 @@ app.get(`/${RESOURCE}/ai_configuration`, async(req, res) => {
     }
 });
 
-// Get all ai_conversation
+// Get all ai_conversations
 app.get(`/${RESOURCE}/ai_conversations`, async(req, res) => {
     try{
         const result = await storage.runQuery(
