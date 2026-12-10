@@ -153,3 +153,44 @@ VALUES (
     1, 1, 2, 1, 110.00, 'Successful',
     '2026-11-11 10:27:00', '2026-11-11 10:30:00'
 );
+
+-- create a conversation for the completed purchase
+INSERT INTO order_conversations (
+    conversation_id,
+    transaction_id
+)
+VALUES (
+    1,
+    1
+);
+
+-- add example messages between buyer and seller
+INSERT INTO order_messages (
+    message_id,
+    conversation_id,
+    sender_id,
+    message_text,
+    sent_at
+)
+VALUES
+(
+    1,
+    1,
+    2,
+    'Hello! I won the auction for the Catapult. When could you ship it?',
+    '2026-11-11 11:00:00'
+),
+(
+    2,
+    1,
+    1,
+    'Hello! Congratulations on winning. I can arrange shipping tomorrow.',
+    '2026-11-11 11:05:00'
+),
+(
+    3,
+    1,
+    2,
+    'That sounds good. Thank you!',
+    '2026-11-11 11:10:00'
+);
