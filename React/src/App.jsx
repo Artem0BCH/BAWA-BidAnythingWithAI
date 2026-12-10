@@ -8,6 +8,8 @@ import ContactPage from "../pages/contact.jsx";
 import LegalPage from "../pages/legal.jsx";
 import HelpPage from "../pages/help.jsx";
 import AuctionDetails from "../pages/auctiondetails.jsx";
+import MessagesPage from "../pages/messages.jsx";
+import ChatPage from "../pages/chat.jsx";
 
 import AiChat from "../components/aichat.jsx";
 
@@ -50,11 +52,9 @@ function App() {
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/legal" element={<LegalPage />} />
                     <Route path="/help" element={<HelpPage />} />
-
-                    <Route
-                        path="/auction/:auctionId"
-                        element={<AuctionDetails />}
-                    />
+                    <Route path="/auction/:auctionId" element={<AuctionDetails />} />
+                    <Route path="/messages" element={<MessagesPage />} />
+                    <Route path="/messages/:conversationId" element={<ChatPage />} />
                 </Routes>
 
                 <AiChat />

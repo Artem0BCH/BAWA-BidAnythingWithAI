@@ -42,6 +42,7 @@ app.use("/BAWAdb/auth", createAuthRoutes(storage));
 app.use("/BAWAdb/wallet", createWalletRoutes(storage));
 app.use("/BAWAdb/auctions", createAuctionRoutes(storage));
 app.use("/BAWAdb/inventory", createInventoryRoutes(storage));
+app.use("/BAWAdb/chat", createChatRoutes(storage));
 
 //get all users
 app.get(`/${RESOURCE}/users`, requireAuth, requireAdmin, async (req, res) => {

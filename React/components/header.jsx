@@ -78,13 +78,9 @@ export default function Header() {
                     type="button"
                     onClick={() => setOpen(true)}
                     aria-label="Open navigation menu"
-                >
-                    ☰
-                </button>
+                > ☰ </button>
 
-                <Link to="/home" className="logo">
-                    BAWA
-                </Link>
+                <Link to="/home" className="logo">BAWA</Link>
 
                 <div className="header-account-actions">
                     {!isLoading && !user && (
@@ -157,33 +153,20 @@ export default function Header() {
             {open && <div className="overlay" onClick={() => setOpen(false)} />}
 
             <nav className={`sidebar ${open ? "open" : ""}`}>
-                <button
-                    className="close-btn"
-                    type="button"
-                    onClick={() => setOpen(false)}
-                >
-                    x
-                </button>
+                <button className="close-btn" type="button" onClick={() => setOpen(false)}> x </button>
 
-                <a href="/" onClick={() => setOpen(false)}>
-                    Home
-                </a>
+                <a href="/" onClick={() => setOpen(false)}>Home</a>
+                <a href="/home" onClick={() => setOpen(false)}>Auctions</a>
+                <a href="/uploading" onClick={() => setOpen(false)}>Upload a product</a>
+                <a href="/wallet" onClick={() => setOpen(false)}>Wallet</a>
+                <a href="/contact" onClick={() => setOpen(false)}>Contact</a>
 
-                <a href="/home" onClick={() => setOpen(false)}>
-                    Auctions
-                </a>
-
-                <a href="/uploading" onClick={() => setOpen(false)}>
-                    Upload a product
-                </a>
-
-                <a href="/wallet" onClick={() => setOpen(false)}>
-                    Wallet
-                </a>
-
-                <a href="/contact" onClick={() => setOpen(false)}>
-                    Contact
-                </a>
+                {user && (
+                    <>
+                    <Link to="/inventory" onClick={() => setOpen(false)}>My Inventory</Link>
+                    <Link to="/messages" onClick={() => setOpen(false)}>Messages</Link>
+                    </>
+                )}
             </nav>
 
             {authModalMode && (
