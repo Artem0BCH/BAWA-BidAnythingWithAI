@@ -9,7 +9,7 @@ import createWalletRoutes from "./walletRoutes.js";
 import createUploadRoutes from "./uploadRoutes.js";
 import createAuctionRoutes from "./auctionRoutes.js";
 import createInventoryRoutes from "./inventoryRoutes.js";
-import createChatRoutes from "./chatRoutes.js";
+import {startAuctionSettlement} from "./auctionSettlement.js";
 /* sql import */
 import connectioninfo from "./connectioninfo.json" with { type: "json" };
 import config from "./config.json" with { type: "json" };
@@ -237,4 +237,7 @@ app.get(`/${RESOURCE}/transactions`, async(req, res) => {
     }
 });
 
-app.listen(port, host, () => console.log(`${host}:${port} hosting...`));
+app.listen(port, host, () => {
+    startAuctionSettlement(storage);
+    console.log(`${host}:${port} hosting...`);
+});
