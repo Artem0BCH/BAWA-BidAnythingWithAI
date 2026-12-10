@@ -184,6 +184,38 @@ CREATE TABLE wallet_transactions (
     )
 );
 
+CREATE TABLE order_conversations (
+    conversation_id INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    transaction_id INTEGER NOT NULL UNIQUE,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (transaction_id)
+        REFERENCES transactions(transaction_id)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE order_messages (
+    message_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    conversation_id INTEGER NOT NULL,
+    sender_id INTEGER NOT NULL,
+    message_text TEXT NOT NULL,
+    sent_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    read_at DATETIME NULL,
+
+    FOREIGN KEY (conversation_id)
+        REFERENCES order_conversations(conversation_id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (sender_id)
+        REFERENCES users(user_id),
+
+    INDEX idx_order_messages_conversation (
+        conversation_id,
+        sent_at,
+        message_id
+    )
+);
+
 DROP USER IF EXISTS 'testuser'@'localhost';
 CREATE USER 'testuser'@'localhost' IDENTIFIED BY '1234';
 GRANT ALL PRIVILEGES ON BAWAdb.* TO 'testuser'@'localhost';

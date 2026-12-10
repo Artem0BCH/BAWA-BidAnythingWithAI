@@ -9,6 +9,7 @@ import createWalletRoutes from "./walletRoutes.js";
 import createUploadRoutes from "./uploadRoutes.js";
 import createAuctionRoutes from "./auctionRoutes.js";
 import createInventoryRoutes from "./inventoryRoutes.js";
+import createChatRoutes from "./chatRoutes.js";
 /* sql import */
 import connectioninfo from "./connectioninfo.json" with { type: "json" };
 import config from "./config.json" with { type: "json" };
@@ -41,6 +42,7 @@ app.use("/BAWAdb/auth", createAuthRoutes(storage));
 app.use("/BAWAdb/wallet", createWalletRoutes(storage));
 app.use("/BAWAdb/auctions", createAuctionRoutes(storage));
 app.use("/BAWAdb/inventory", createInventoryRoutes(storage));
+app.use("/BAWAdb/chat", createChatRoutes(storage));
 
 //get all users
 app.get(`/${RESOURCE}/users`, requireAuth, requireAdmin, async (req, res) => {
