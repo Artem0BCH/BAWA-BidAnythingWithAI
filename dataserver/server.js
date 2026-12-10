@@ -4,7 +4,7 @@ import {fileURLToPath} from "url";
 /* js imports */
 import Database from "./database.js";
 import formsql from "./formsql.js";
-import createAuthRoutes from "./authRoutes.js";
+import createAuthRoutes, {requireAuth} from "./authRoutes.js";
 import createWalletRoutes from "./walletRoutes.js";
 import createUploadRoutes from "./uploadRoutes.js";
 import createAuctionRoutes from "./auctionRoutes.js";
@@ -21,6 +21,15 @@ const { port, host } = config;
 const storage = new Database(connectioninfo);
 const RESOURCE = "BAWAdb";
 const app = express();
+// check if the logged-in user is the admin
+function requireAdmin(req, res, next) {
+    if (Number(req.user.userId) !== 1) {
+        return res.status(403).json({
+            error: "Admin access required"
+        });
+    }
+    next();
+}
 app.use(cors());
 app.use(express.json());
 const publicDirectory = fileURLToPath(new URL("./public/", import.meta.url));
@@ -34,10 +43,10 @@ app.use("/BAWAdb/auctions", createAuctionRoutes(storage));
 app.use("/BAWAdb/inventory", createInventoryRoutes(storage));
 
 //get all users
-app.get(`/${RESOURCE}/users`, async (req, res) => {
+app.get(`/${RESOURCE}/users`, requireAuth, requireAdmin, async (req, res) => {
     try{
         const result = await storage.runQuery(
-            "SELECT * FROM users",
+            "SELECT user_id, username, email, created_at, account_status FROM users",
             []
         );
         res.json(result.queryResult);

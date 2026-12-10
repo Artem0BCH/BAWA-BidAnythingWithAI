@@ -1,10 +1,14 @@
 // React Imports (Stuff we didn't make)
 import { useState } from "react";
 
+// React components (Custom stuff we made)
+import { useAuth } from "../src/authcontext.jsx";
+
 function ShowUsers() {
     const [users, setUsers] = useState([]); // consting so it holds data and something like .map() won't die
     const [error, setError] = useState(""); // consting error so it holds error and doesn't allow empty errors
     const [loading, setLoading] = useState(false); // consting so we know if it's loading or not. False basically means stopped loading (no specific reason)
+    const { token } = useAuth();
 
     async function getUsers() {
         // making getUsers function because we wanna get the users because that's the thing we are trying to get
@@ -12,7 +16,12 @@ function ShowUsers() {
             setLoading(true);
             setError("");
 
-            const response = await fetch("/BAWAdb/users"); // this requests from 4000, and this is basically from the browser aka from the dataserver and we don't need to say full link cuz it's configed anyway
+            // this requests from the dataserver and sends the login token
+            const response = await fetch("/BAWAdb/users", {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
 
             if (!response.ok) {
                 // if response opposite of ok (not ok, basically something went wrong)
@@ -37,6 +46,7 @@ function ShowUsers() {
 
             <button
                 id="showUsersButton"
+                type="button"
                 onClick={getUsers}
                 disabled={loading}
             >

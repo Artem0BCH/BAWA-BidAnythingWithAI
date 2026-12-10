@@ -69,6 +69,8 @@ function QuickBid({
             }
 
             setMessage("Your bid was placed successfully.");
+            // update the wallet balance in the header after reserving credits
+            window.dispatchEvent(new Event("bawa-wallet-updated"));
             setAmount("");
 
             // update the auction card or details page
