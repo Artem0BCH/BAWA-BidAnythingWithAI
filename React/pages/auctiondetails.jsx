@@ -151,14 +151,9 @@ function AuctionDetails() {
                 </Link>
 
                 <div className="auction-detail-layout">
-                    {/* Product images */}
                     <div className="auction-detail-gallery">
                         <div className="auction-detail-main-image">
-                            <div className="auction-no-image">
-                                Image unavailable
-                            </div>
-
-                            {selected && (
+                            {selected && selected.image_url ? (
                                 <img
                                     src={getImageUrl(selected.image_url)}
                                     alt={auction.title}
@@ -166,6 +161,10 @@ function AuctionDetails() {
                                         event.currentTarget.remove();
                                     }}
                                 />
+                            ) : (
+                                <div className="auction-no-image">
+                                    Image unavailable
+                                </div>
                             )}
                         </div>
 

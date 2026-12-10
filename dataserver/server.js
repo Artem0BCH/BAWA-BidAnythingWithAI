@@ -10,6 +10,7 @@ import createUploadRoutes from "./uploadRoutes.js";
 import createAuctionRoutes from "./auctionRoutes.js";
 import createInventoryRoutes from "./inventoryRoutes.js";
 import {startAuctionSettlement} from "./auctionSettlement.js";
+import createChatRoutes from "./chatRoutes.js";
 /* sql import */
 import connectioninfo from "./connectioninfo.json" with { type: "json" };
 import config from "./config.json" with { type: "json" };
