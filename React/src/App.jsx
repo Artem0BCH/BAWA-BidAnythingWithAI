@@ -1,3 +1,4 @@
+// React components (Custom stuff we made)
 import Index from "../pages/index.jsx";
 import Home from "../pages/home.jsx";
 import UploadingPage from "../pages/uploading.jsx";
@@ -10,10 +11,28 @@ import AuctionDetails from "../pages/auctiondetails.jsx";
 
 import AiChat from "../components/aichat.jsx";
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { AuthProvider } from "./authcontext.jsx";
+// React Imports (Stuff we didn't make)
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import { AuthProvider, useAuth } from "./authcontext.jsx";
 
 import "../components/marketplace.css";
+
+// check if the logged in user is the temporary admin
+function AdminRoute() {
+    const { user, isLoading } = useAuth();
+
+    if (isLoading) {
+        return <p>Checking admin access...</p>;
+    }
+
+    // only user id 1 can access the admin page
+    if (!user || Number(user.userId) !== 1) {
+        return <Navigate to="/home" replace />;
+    }
+
+    return <AdminPage />;
+}
 
 function App() {
     // const isLoggedIn = localStorage.getItem("token");
@@ -26,11 +45,12 @@ function App() {
                     <Route path="/" element={<Index />} />
                     <Route path="/home" element={<Home />} />
                     <Route path="/uploading" element={<UploadingPage />} />
-                    <Route path="/admin" element={<AdminPage />} />
+                    <Route path="/admin" element={<AdminRoute />} />
                     <Route path="/wallet" element={<WalletPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/legal" element={<LegalPage />} />
                     <Route path="/help" element={<HelpPage />} />
+
                     <Route
                         path="/auction/:auctionId"
                         element={<AuctionDetails />}

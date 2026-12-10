@@ -1,10 +1,31 @@
 USE BAWAdb;
 
--- users
-INSERT INTO users (user_id, username, email, password_hash, created_at, account_status)
+-- users (1 id is admin btw and the password for the admin acc is AdminPassword1 this doesn't)
+INSERT INTO users (
+    user_id,
+    username,
+    email,
+    password_hash,
+    created_at,
+    account_status
+)
 VALUES
-(1, 'test dummy', 'testdummy@gmail.com', 'dummy_hash_1', '2026-11-09 10:00:00', 'Active'),
-(2, 'test buyer', 'testbuyer@gmail.com', 'dummy_hash_2', '2026-11-09 10:30:00', 'Active');
+(
+    1,
+    'BAWA Admin',
+    'admin@bawa.local',
+    '$2b$10$1trurG3cYzepM3M5qpyWhOSnUwyMpnfsyBPvAFJ3NLq7u.EuVpFhO',
+    '2026-11-09 10:00:00',
+    'Active'
+),
+(
+    2,
+    'test buyer',
+    'testbuyer@gmail.com',
+    'dummy_hash_2',
+    '2026-11-09 10:30:00',
+    'Active'
+);
 
 -- Wallets
 INSERT INTO wallets (
@@ -44,8 +65,8 @@ INSERT INTO user_profiles (
     profile_picture, address, city, postal_code, country
 )
 VALUES (
-    1, 1, 'dummy', 'test', '+358 44 2223456',
-    'cutiepie.png', 'twinstreet', 'TwinCity', '01666', 'Finland'
+    1, 1, 'BAWA', 'Admin', '+358 44 2223456',
+    '/default-profile.svg', 'twinstreet', 'TwinCity', '01666', 'Finland'
 );
 
 -- categories
